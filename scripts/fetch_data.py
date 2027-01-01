@@ -71,7 +71,7 @@ query {{
         }}
       }}
     }}
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: {{field: STARGAZERS, direction: DESC}}) {{
+    repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, orderBy: {{field: STARGAZERS, direction: DESC}}) {{
       totalCount
       nodes {{
         nameWithOwner
@@ -92,11 +92,10 @@ query {{
       totalPullRequestContributions
       totalIssueContributions
     }}
-    openPullRequests: pullRequests(states: OPEN) {{ totalCount }}
-    mergedPullRequests: pullRequests(states: MERGED) {{ totalCount }}
   }}
-  issuesOpened: search(query: "author:{owner} is:issue", type: ISSUE) {{ issueCount }}
-  prsOpened: search(query: "author:{owner} is:pr", type: ISSUE) {{ issueCount }}
+  issuesOpened: search(query: "author:{owner} is:issue is:public", type: ISSUE) {{ issueCount }}
+  prsOpened: search(query: "author:{owner} is:pr is:public", type: ISSUE) {{ issueCount }}
+  openPrs: search(query: "author:{owner} is:pr is:open is:public", type: ISSUE) {{ issueCount }}
 }}
 """
 
@@ -118,6 +117,7 @@ query($login: String!, $endCursor: String) {
         changedFiles
         repository {
           nameWithOwner
+          isPrivate
           url
           stargazerCount
           forkCount
@@ -148,22 +148,18 @@ def normalize_repo(node: dict, *, pinned: bool = False) -> dict:
     }
 
 
-def build_snapshot(owner: str, now: datetime | None = None) -> dict:
-    if not LOGIN_RE.match(owner):
-        raise ValueError(f"invalid GitHub login: {owner!r}")
+def collect_public_merged_prs(pages: list[dict]) -> list[dict]:
+    """Flatten paginated merged PR pages, keeping only PRs in public repositories.
 
-    overview_pages = gh_graphql(overview_query(owner), paginate=False)
-    data = overview_pages[0]["data"]
-    user = data.get("user")
-    if not user:
-        raise RuntimeError(f"GitHub user not found: {owner}")
-
-    pr_pages = gh_graphql(MERGED_PRS_QUERY, paginate=True, fields={"login": owner})
-
+    Local runs use a user token that can see private repositories, while the CI
+    GITHUB_TOKEN only sees public ones. Filtering here keeps both consistent and
+    prevents private-repo activity from leaking into the public profile.
+    """
     prs: list[dict] = []
     declared_total = None
+    seen_all = 0
     seen: set[str] = set()
-    for page in pr_pages:
+    for page in pages:
         block = page["data"]["user"]["pullRequests"]
         if declared_total is None:
             declared_total = block["totalCount"]
@@ -172,18 +168,22 @@ def build_snapshot(owner: str, now: datetime | None = None) -> dict:
         for node in block["nodes"]:
             if not node or not node.get("mergedAt"):
                 continue
-            repo = node["repository"]["nameWithOwner"]
+            repo_node = node["repository"]
+            repo = repo_node["nameWithOwner"]
             key = f"{repo}#{node['number']}"
             if key in seen:
                 raise RuntimeError(f"duplicate merged PR while paginating: {key}")
             seen.add(key)
+            seen_all += 1
+            if repo_node.get("isPrivate"):
+                continue
             prs.append(
                 {
                     "repo": repo,
-                    "repo_url": node["repository"]["url"],
-                    "repo_stars": node["repository"]["stargazerCount"],
-                    "repo_forks": node["repository"]["forkCount"],
-                    "repo_language": (node["repository"].get("primaryLanguage") or {}).get("name"),
+                    "repo_url": repo_node["url"],
+                    "repo_stars": repo_node["stargazerCount"],
+                    "repo_forks": repo_node["forkCount"],
+                    "repo_language": (repo_node.get("primaryLanguage") or {}).get("name"),
                     "number": node["number"],
                     "title": node["title"],
                     "url": node["url"],
@@ -198,12 +198,26 @@ def build_snapshot(owner: str, now: datetime | None = None) -> dict:
             break
     if declared_total is None:
         raise RuntimeError("no merged PR data returned")
-    if declared_total != len(prs):
+    if declared_total != seen_all:
         raise RuntimeError(
-            f"incomplete merged PR history: expected {declared_total}, parsed {len(prs)}"
+            f"incomplete merged PR history: expected {declared_total}, parsed unique {seen_all}"
         )
-
     prs.sort(key=lambda item: (item["merged_at"], item["repo"], item["number"]))
+    return prs
+
+
+def build_snapshot(owner: str, now: datetime | None = None) -> dict:
+    if not LOGIN_RE.match(owner):
+        raise ValueError(f"invalid GitHub login: {owner!r}")
+
+    overview_pages = gh_graphql(overview_query(owner), paginate=False)
+    data = overview_pages[0]["data"]
+    user = data.get("user")
+    if not user:
+        raise RuntimeError(f"GitHub user not found: {owner}")
+
+    pr_pages = gh_graphql(MERGED_PRS_QUERY, paginate=True, fields={"login": owner})
+    prs = collect_public_merged_prs(pr_pages)
 
     pinned_nodes = [
         node
@@ -256,7 +270,7 @@ def build_snapshot(owner: str, now: datetime | None = None) -> dict:
         },
         "stats": {
             "merged_prs": len(prs),
-            "open_prs": user["openPullRequests"]["totalCount"],
+            "open_prs": data["openPrs"]["issueCount"],
             "prs_opened": data["prsOpened"]["issueCount"],
             "issues_opened": data["issuesOpened"]["issueCount"],
             "apache_repos": apache_repos,

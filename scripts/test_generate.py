@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import generate as gen  # noqa: E402
+import fetch_data as fetch  # noqa: E402
 
 
 def load() -> tuple[dict, dict, dict]:
@@ -197,6 +198,79 @@ class DataTests(unittest.TestCase):
         broken["merged_prs"].pop()
         with self.assertRaises(ValueError):
             gen.validate_snapshot(broken)
+
+
+class FetcherTests(unittest.TestCase):
+    @staticmethod
+    def page(nodes: list[dict], total: int, has_next: bool = False) -> dict:
+        return {
+            "data": {
+                "user": {
+                    "pullRequests": {
+                        "totalCount": total,
+                        "pageInfo": {"hasNextPage": has_next, "endCursor": None},
+                        "nodes": nodes,
+                    }
+                }
+            }
+        }
+
+    @staticmethod
+    def node(number: int, repo: str, private: bool = False, day: str = "2026-12-01") -> dict:
+        return {
+            "number": number,
+            "title": f"PR {number}",
+            "url": f"https://github.com/{repo}/pull/{number}",
+            "mergedAt": f"{day}T10:00:00Z",
+            "createdAt": f"{day}T09:00:00Z",
+            "additions": 1,
+            "deletions": 0,
+            "changedFiles": 1,
+            "repository": {
+                "nameWithOwner": repo,
+                "isPrivate": private,
+                "url": f"https://github.com/{repo}",
+                "stargazerCount": 10,
+                "forkCount": 1,
+                "primaryLanguage": {"name": "Java", "color": "#b07219"},
+            },
+        }
+
+    def test_private_repo_prs_are_excluded(self) -> None:
+        pages = [
+            self.page(
+                [
+                    self.node(1, "apache/skywalking", day="2026-12-01"),
+                    self.node(2, "private/repo", private=True, day="2026-12-02"),
+                    self.node(3, "apache/shenyu", day="2026-12-03"),
+                ],
+                total=3,
+            )
+        ]
+        prs = fetch.collect_public_merged_prs(pages)
+        self.assertEqual([(pr["repo"], pr["number"]) for pr in prs], [("apache/skywalking", 1), ("apache/shenyu", 3)])
+
+    def test_incomplete_or_duplicate_history_raises(self) -> None:
+        incomplete = [self.page([self.node(1, "apache/skywalking")], total=2)]
+        with self.assertRaises(RuntimeError):
+            fetch.collect_public_merged_prs(incomplete)
+        duplicate = [
+            self.page(
+                [self.node(1, "apache/skywalking"), self.node(1, "apache/skywalking")],
+                total=2,
+            )
+        ]
+        with self.assertRaises(RuntimeError):
+            fetch.collect_public_merged_prs(duplicate)
+
+    def test_paginated_public_and_private_nodes(self) -> None:
+        pages = [
+            self.page([self.node(1, "apache/a"), self.node(2, "private/x", True)], total=3, has_next=True),
+            self.page([self.node(3, "apache/b")], total=3, has_next=False),
+        ]
+        prs = fetch.collect_public_merged_prs(pages)
+        self.assertEqual([pr["number"] for pr in prs], [1, 3])
+        self.assertNotIn("private/x", {pr["repo"] for pr in prs})
 
 
 class TraceWindowTests(unittest.TestCase):
