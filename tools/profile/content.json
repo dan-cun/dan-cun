@@ -1,0 +1,158 @@
+{
+  "user": "dan-cun",
+  "header": {
+    "bar_left": "SYS://DAN-CUN // NODE:OPEN-SOURCE",
+    "bar_right": "ONLINE · TRACE ACTIVE",
+    "name": "DAN-CUN",
+    "lines": [
+      [
+        {
+          "text": "open-source contributor · observability × API gateways",
+          "tone": "fg"
+        }
+      ],
+      [
+        {
+          "text": "hardening the path between a request and its telemetry",
+          "tone": "fg"
+        }
+      ],
+      [
+        {
+          "text": "contributing across ",
+          "tone": "fg"
+        },
+        {
+          "text": "Apache SkyWalking & Apache ShenYu",
+          "tone": "cy"
+        }
+      ]
+    ]
+  },
+  "links": [
+    {
+      "id": "github",
+      "icon": "github",
+      "label": "GitHub",
+      "handle": "@dan-cun",
+      "url": "https://github.com/dan-cun"
+    },
+    {
+      "id": "merged-prs",
+      "icon": "git",
+      "label": "Merged PRs",
+      "handle": "{merged_prs} public PRs",
+      "url": "https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Adan-cun"
+    },
+    {
+      "id": "skywalking",
+      "icon": "apache",
+      "label": "SkyWalking",
+      "handle": "{skywalking} merged",
+      "url": "https://github.com/apache/skywalking/pulls?q=is%3Apr+is%3Amerged+author%3Adan-cun"
+    },
+    {
+      "id": "shenyu",
+      "icon": "apache",
+      "label": "ShenYu",
+      "handle": "{shenyu} merged",
+      "url": "https://github.com/apache/shenyu/pulls?q=is%3Apr+is%3Amerged+author%3Adan-cun"
+    },
+    {
+      "id": "say-hi",
+      "icon": "bubble",
+      "label": "Say hi",
+      "handle": "open an issue",
+      "url": "https://github.com/dan-cun/dan-cun/issues/new"
+    }
+  ],
+  "pinned": [
+    {
+      "repo": "apache/skywalking",
+      "slug": "skywalking",
+      "display": "SkyWalking",
+      "tag": "PINNED 01 · APACHE / CONTRIBUTOR",
+      "accent": "amber",
+      "stack": "Java · Observability · APM",
+      "desc": "Hardening profilers, query engines and telemetry protocols across the SkyWalking OAP stack.",
+      "work": [
+        {
+          "number": 14374,
+          "text": "Run PromQL / LogQL / TraceQL off event loop"
+        },
+        {
+          "number": 14462,
+          "text": "Redact alarm webhook credentials in logs"
+        },
+        {
+          "number": 14339,
+          "text": "Fix profiler observer cleanup and size checks"
+        }
+      ]
+    },
+    {
+      "repo": "apache/shenyu",
+      "slug": "shenyu",
+      "display": "ShenYu",
+      "tag": "PINNED 02 · APACHE / CONTRIBUTOR",
+      "accent": "green",
+      "stack": "Java · API Gateway",
+      "desc": "Fixing control-plane consistency, gateway header handling and concurrency races in ShenYu.",
+      "work": [
+        {
+          "number": 9430,
+          "text": "Preserve gateway Set-Cookie headers end-to-end"
+        },
+        {
+          "number": 9463,
+          "text": "Fix TcpBootstrapFactory init/remove race"
+        },
+        {
+          "number": 9593,
+          "text": "Drop offline gRPC / WS instances from selector"
+        }
+      ]
+    }
+  ],
+  "stack": [
+    [
+      "languages",
+      [
+        "Java",
+        "Python",
+        "TypeScript",
+        "Rust",
+        "Go"
+      ]
+    ],
+    [
+      "upstream",
+      [
+        "SkyWalking",
+        "ShenYu",
+        "HertzBeat",
+        "DolphinScheduler",
+        "SeaTunnel"
+      ]
+    ],
+    [
+      "focus",
+      [
+        "Observability",
+        "API Gateway",
+        "Data Infrastructure",
+        "Agent Tooling"
+      ]
+    ]
+  ],
+  "repo_display": {
+    "apache/skywalking": "SkyWalking",
+    "apache/shenyu": "ShenYu",
+    "Aias00/agent-task-orchestrator": "agent-task",
+    "apache/hertzbeat": "HertzBeat",
+    "apache/dolphinscheduler": "DolphinScheduler",
+    "apache/seatunnel": "SeaTunnel",
+    "dan-cun/pets": "pets",
+    "noxlys/mint-novel": "mint-novel"
+  }
+}

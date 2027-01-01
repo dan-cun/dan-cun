@@ -1,0 +1,116 @@
+{
+  "updated": "2027-01-01",
+  "year": 2027,
+  "created_at": "2026-03-20T03:41:41Z",
+  "followers": 6,
+  "following": 1,
+  "public_repos": 15,
+  "stars": 69,
+  "forks": 9,
+  "prs": 93,
+  "prs_merged": 60,
+  "open_prs": 28,
+  "issues_opened": 97,
+  "merged_prs": 60,
+  "apache_repos": 5,
+  "merged_repo_count": 8,
+  "merged_by_repo": [
+    {
+      "repo": "apache/skywalking",
+      "count": 22
+    },
+    {
+      "repo": "apache/shenyu",
+      "count": 15
+    },
+    {
+      "repo": "Aias00/agent-task-orchestrator",
+      "count": 8
+    },
+    {
+      "repo": "apache/dolphinscheduler",
+      "count": 5
+    },
+    {
+      "repo": "apache/hertzbeat",
+      "count": 5
+    },
+    {
+      "repo": "apache/seatunnel",
+      "count": 3
+    },
+    {
+      "repo": "dan-cun/pets",
+      "count": 1
+    },
+    {
+      "repo": "noxlys/mint-novel",
+      "count": 1
+    }
+  ],
+  "pinned": [
+    {
+      "full_name": "apache/skywalking",
+      "name": "skywalking",
+      "description": "APM, Application Performance Monitoring System",
+      "url": "https://github.com/apache/skywalking",
+      "stars": 25059,
+      "forks": 6643,
+      "language": "Java",
+      "merged_prs": 22
+    },
+    {
+      "full_name": "apache/shenyu",
+      "name": "shenyu",
+      "description": "Apache ShenYu is a Java native API Gateway for service proxy, protocol conversion and API governance.",
+      "url": "https://github.com/apache/shenyu",
+      "stars": 8971,
+      "forks": 3153,
+      "language": "Java",
+      "merged_prs": 15
+    }
+  ],
+  "repo_stars": {
+    "lepao3": 45,
+    "swu-daka": 18,
+    "swu_finf_note": 2,
+    "find_docu_v0.2": 1,
+    "MergeGraph": 1,
+    "codex-voice": 1,
+    "CTF": 1,
+    "dan-cun": 0,
+    "github_hub": 0,
+    "pets": 0,
+    "ca_MAP": 0,
+    "wx_chat_robot": 0,
+    "a_dragon_of_suw": 0,
+    "SecMind": 0,
+    "-26": 0
+  },
+  "languages": {
+    "HTML": 15625987,
+    "Python": 10053988,
+    "TypeScript": 5141166,
+    "JavaScript": 733384,
+    "CSS": 286679,
+    "Go": 147321,
+    "Go Template": 82899,
+    "PowerShell": 71777,
+    "Rust": 50248,
+    "Inno Setup": 25355,
+    "NSIS": 15022,
+    "Dockerfile": 12047,
+    "Shell": 6175,
+    "PLpgSQL": 4323,
+    "Batchfile": 3362,
+    "Java": 1622,
+    "Mako": 595
+  },
+  "commits_year": 5,
+  "commits_all": 162,
+  "contributions_12mo": 373,
+  "contributions_year": 38,
+  "contributions_all": 374,
+  "streak_current": 17,
+  "streak_longest": 17
+}
