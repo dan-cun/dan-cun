@@ -1,0 +1,74 @@
+name: Refresh profile
+
+on:
+  schedule:
+    - cron: "23 1 * * *" # daily, 01:23 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "data/content.json"
+      - "assets/fonts-src/**"
+      - "requirements.txt"
+      - ".github/workflows/profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch live snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+        run: python scripts/fetch_data.py
+
+      - name: Generate profile assets
+        run: python scripts/generate.py --out dist
+
+      - name: Run generator tests
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+
+      # The `output` branch is generated-only. Publishing a fresh orphan commit
+      # lets the README pin immutable raw URLs, so no image cache can serve stale assets.
+      - name: Publish assets, pin README and commit snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bot_name="github-actions[bot]"
+          bot_mail="41898282+github-actions[bot]@users.noreply.github.com"
+          cd dist
+          git init -q -b output
+          git add -A
+          git -c user.name="$bot_name" -c user.email="$bot_mail" commit -q -m "Refresh profile assets"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+          sha=$(git rev-parse HEAD)
+          cd ..
+          base="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${sha}"
+          python scripts/generate.py --readme-base "$base"
+          python scripts/generate.py --check-readme
+          if git diff --quiet -- README.md data/snapshot.json; then
+            echo "No profile changes to commit"
+          else
+            git add README.md data/snapshot.json
+            git -c user.name="$bot_name" -c user.email="$bot_mail" commit -q -m "Refresh profile snapshot and pin images to ${sha:0:7}"
+            git push -q origin HEAD:main
+          fi

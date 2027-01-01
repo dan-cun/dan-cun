@@ -1,0 +1,31 @@
+{
+  "generated_from": "2027-01-01T13:11:48Z",
+  "stats": {
+    "merged_prs": 59,
+    "open_prs": 26,
+    "prs_opened": 88,
+    "issues_opened": 85,
+    "apache_repos": 5,
+    "contribution_repos": 9,
+    "contributions_12mo": 345,
+    "commits_12mo": 158,
+    "pr_contributions_12mo": 81,
+    "issue_contributions_12mo": 85
+  },
+  "pinned": [
+    {
+      "repo": "apache/skywalking",
+      "display": "SkyWalking",
+      "merged_prs": 20,
+      "stars": 25059,
+      "forks": 6643
+    },
+    {
+      "repo": "apache/shenyu",
+      "display": "ShenYu",
+      "merged_prs": 15,
+      "stars": 8971,
+      "forks": 3152
+    }
+  ]
+}

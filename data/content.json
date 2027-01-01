@@ -1,0 +1,134 @@
+{
+  "hero": {
+    "name": "DAN-CUN",
+    "tagline": "Hardening the path between a request and its telemetry.",
+    "tagline_parts": [
+      {
+        "text": "Hardening the path between a ",
+        "tone": "text"
+      },
+      {
+        "text": "request",
+        "tone": "amber"
+      },
+      {
+        "text": " and its ",
+        "tone": "text"
+      },
+      {
+        "text": "telemetry.",
+        "tone": "accent"
+      }
+    ],
+    "chips": [
+      "APACHE SKYWALKING",
+      "APACHE SHENYU",
+      "OBSERVABILITY × API GATEWAYS"
+    ],
+    "status": "OPEN SOURCE / TRACE"
+  },
+  "profile": {
+    "name": "dan-cun",
+    "bio": "Open-source contributor · observability × API gateways · Apache SkyWalking / ShenYu",
+    "highlights": [
+      "Apache SkyWalking contributor",
+      "Apache ShenYu contributor",
+      "Observability × API gateways"
+    ],
+    "focus_label": "FOCUS REPOS"
+  },
+  "intro": {
+    "en": "Open-source contributor focused on the infrastructure that carries and observes production traffic. Recent merged work spans observability, API gateways and data infrastructure, hardening profilers, query engines, gateway control planes and protocol handling.",
+    "zh": "专注可观测性与 API 网关基础设施的开源贡献；近期主要向 Apache SkyWalking、Apache ShenYu 等上游项目提交修复，关注稳定性、协议正确性、并发与安全加固。"
+  },
+  "pinned": {
+    "apache/skywalking": {
+      "display": "SkyWalking",
+      "eyebrow": "PINNED 01 · APACHE / CONTRIBUTOR",
+      "subtitle": "OBSERVABILITY · APM · DISTRIBUTED TRACING",
+      "blurb": "Hardening profilers, query engines and telemetry protocols across the SkyWalking OAP stack.",
+      "accent": "amber",
+      "selected": [
+        {
+          "number": 14374,
+          "text": "Run blocking PromQL / LogQL / TraceQL handlers off the event loop"
+        },
+        {
+          "number": 14462,
+          "text": "Redact alarm webhook credentials and cap failure logs"
+        },
+        {
+          "number": 14339,
+          "text": "Fix pprof and async-profiler observer cleanup and size checks"
+        }
+      ]
+    },
+    "apache/shenyu": {
+      "display": "ShenYu",
+      "eyebrow": "PINNED 02 · APACHE / CONTRIBUTOR",
+      "subtitle": "API GATEWAY · PROXYING · GOVERNANCE",
+      "blurb": "Fixing control-plane consistency, gateway header handling and concurrency races in ShenYu.",
+      "accent": "mint",
+      "selected": [
+        {
+          "number": 9430,
+          "text": "Preserve gateway Set-Cookie headers alongside upstream cookies"
+        },
+        {
+          "number": 9463,
+          "text": "Fix race in TcpBootstrapFactory creation and removal"
+        },
+        {
+          "number": 9593,
+          "text": "Remove offline gRPC / WebSocket instances from selector.handle"
+        }
+      ]
+    }
+  },
+  "headings": {
+    "more_upstream": "More upstream work",
+    "also_building": "Also building"
+  },
+  "more_upstream": {
+    "Aias00/agent-task-orchestrator": "Security hardening and GitHub dashboard features across the orchestration runtime and webhooks.",
+    "apache/hertzbeat": "Alerting correctness, immutable plugin status snapshots and collector concurrency fixes.",
+    "apache/dolphinscheduler": "Storage, RPC cleanup, alert groups and atomic task firing.",
+    "apache/seatunnel": "Connector resource cleanup: JDBC statements, SMB handshakes and SLS executors."
+  },
+  "builds": [
+    {
+      "repo": "dan-cun/lepao3",
+      "name": "lepao3",
+      "summary": "Campus running protocol research and check-in toolkit (non-commercial learning project)."
+    },
+    {
+      "repo": "dan-cun/swu-daka",
+      "name": "swu-daka",
+      "summary": "Local dorm check-in assistant with manual SSO, GUI / CLI / Web and audit logs."
+    },
+    {
+      "repo": "dan-cun/swu_finf_note",
+      "name": "swu_finf_note",
+      "summary": "Campus notice aggregator with source verification, filtering and scheduled sync."
+    },
+    {
+      "repo": "dan-cun/codex-voice",
+      "name": "codex-voice",
+      "summary": "Rust Windows tray notifier that plays distinct sounds for Codex task events."
+    }
+  ],
+  "cta": {
+    "eyebrow": "OPEN TO COLLABORATION",
+    "headline": "Let's make production traffic observable — and gateways boring.",
+    "chips": [
+      "OBSERVABILITY",
+      "API GATEWAYS",
+      "DEVELOPER TOOLS"
+    ]
+  },
+  "links": {
+    "follow": "Follow @{owner}",
+    "merged_prs": "All merged PRs",
+    "conversation": "Start a conversation"
+  }
+}
