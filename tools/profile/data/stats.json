@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "year": 2027,
   "created_at": "2026-03-20T03:41:41Z",
   "followers": 6,
@@ -54,8 +54,8 @@
       "name": "skywalking",
       "description": "APM, Application Performance Monitoring System",
       "url": "https://github.com/apache/skywalking",
-      "stars": 25058,
-      "forks": 6643,
+      "stars": 25060,
+      "forks": 6645,
       "language": "Java",
       "merged_prs": 22
     },
@@ -64,7 +64,7 @@
       "name": "shenyu",
       "description": "Apache ShenYu is a Java native API Gateway for service proxy, protocol conversion and API governance.",
       "url": "https://github.com/apache/shenyu",
-      "stars": 8971,
+      "stars": 8972,
       "forks": 3153,
       "language": "Java",
       "merged_prs": 15
@@ -89,7 +89,7 @@
   },
   "languages": {
     "HTML": 15625987,
-    "Python": 10053988,
+    "Python": 9980977,
     "TypeScript": 5141166,
     "JavaScript": 733384,
     "CSS": 286679,
@@ -108,9 +108,9 @@
   },
   "commits_year": 6,
   "commits_all": 163,
-  "contributions_12mo": 373,
+  "contributions_12mo": 375,
   "contributions_year": 39,
   "contributions_all": 375,
-  "streak_current": 17,
-  "streak_longest": 17
+  "streak_current": 18,
+  "streak_longest": 18
 }
